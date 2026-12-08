@@ -100,3 +100,4 @@ dialog.crop::backdrop{background:rgba(15,26,51,.55)}
 
 .step-nav{align-items:center}.step-nav #prev{margin-right:auto}.step-nav #next{margin-left:auto}
 .pc-foot{flex-wrap:wrap}
+.step h2:focus{outline:none}
