@@ -5,7 +5,7 @@
   --fh:"Fredoka",system-ui,sans-serif;--fb:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;font:400 17px/1.65 var(--fb);color:var(--ink);background:var(--bg);overflow-x:hidden}
+body{margin:0;font:400 17px/1.65 var(--fb);color:var(--ink);background:var(--bg);overflow-x:clip}
 img,svg{max-width:100%;display:block}
 a{color:var(--orange-d)}
 h1,h2,h3,h4{font-family:var(--fh);font-weight:600;line-height:1.15;margin:0 0 .5em;letter-spacing:-.005em}
@@ -159,3 +159,16 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:300;width:100
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.in{opacity:1;transform:none}
 .tilt{will-change:transform}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.001ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* fix: tidy hero tiles on small screens (2x2 grid, labels inside) */
+@media (max-width:767px){
+  .hero{padding:36px 0 40px}
+  .art{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;width:min(100%,330px);max-width:330px;aspect-ratio:auto;padding:22px;margin:4px auto 0}
+  .art .blob{inset:0;border-radius:50%}
+  .tile{position:relative;width:auto;aspect-ratio:1;left:auto;right:auto;top:auto;bottom:auto;grid-template-rows:1fr auto;align-content:center;justify-items:center;row-gap:4px;padding:10px 6px 14px;font-size:2.4rem;z-index:1}
+  .tile small{position:static;font:800 .92rem var(--fb);color:var(--navy)}
+  .tile.hl small{color:#fff}
+}
+/* fix: hidden role radios no longer widen the page */
+.roles input{width:1px;height:1px}
+html{overflow-x:clip}
