@@ -172,3 +172,9 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:300;width:100
 /* fix: hidden role radios no longer widen the page */
 .roles input{width:1px;height:1px}
 html{overflow-x:clip}
+
+/* Students tab: profile CTA */
+.profile-cta{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:26px;background:var(--soft);border:1px solid #f5dfc8;border-radius:18px;padding:16px 20px;font-weight:800}
+@media(min-width:941px){nav.main a{padding:8px 9px}}
+nav.main a{white-space:nowrap}
+@media(min-width:941px) and (max-width:1100px){nav.main{gap:0}nav.main a{padding:8px 6px;font-size:.9rem}}

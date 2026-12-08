@@ -1,0 +1,103 @@
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Promethia Profile | Student portfolio builder</title>
+<meta name="description" content="Shortlisted students: build your own Promethia profile and portfolio, one session at a time. Saved only on your device."><meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/profile.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site" id="top"><div class="wrap bar"><a class="brand" href="index.html"><img src="assets/logo-mark.webp" width="38" height="38" alt="">Promethia</a><nav class="main" id="nav" aria-label="Main"><a href="index.html#about">About</a><a href="index.html#worlds">Worlds</a><a href="index.html#day">A day</a><a href="index.html#students">Students</a><a href="index.html#parents">Parents</a><a href="index.html#schools">Schools</a><a href="index.html#plans">Pricing</a><a href="index.html#portfolio">Portfolio</a><a href="profile.html" aria-current="page">My Profile</a><a class="cta" href="index.html#contact">Get in touch</a></nav><button class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button></div></header>
+<main id="main">
+<div class="wrap">
+<section class="ph">
+  <span class="eyebrow">For shortlisted students</span>
+  <h1>My Promethia Profile</h1>
+  <p>Build your own profile and keep adding to it after every session. Your photo, what you love, what you're good at and everything you make and learn.</p>
+  <div class="ph-actions"><button class="linklike" type="button" id="see-sample">👀 See a sample</button><button class="linklike" type="button" id="import-btn">⬆️ Import profile</button><input type="file" id="import-file" accept="application/json,.json" class="vh" aria-label="Import a profile file"></div>
+</section>
+<ol class="stepper" aria-label="Profile builder steps"><li data-step="1"><button type="button" aria-label="Step 1: Me">1</button><span>Me</span></li><li data-step="2"><button type="button" aria-label="Step 2: About me">2</button><span>About me</span></li><li data-step="3"><button type="button" aria-label="Step 3: My sessions">3</button><span>My sessions</span></li><li data-step="4"><button type="button" aria-label="Step 4: Preview">4</button><span>Preview</span></li></ol>
+<div class="builder">
+<form class="card" id="pf" novalidate>
+<!-- STEP 1 -->
+<section class="step" id="step1" data-step="1" aria-labelledby="s1h">
+  <h2 id="s1h">Step 1 · Who I am</h2><p class="sub">Add a photo or pick a fun avatar, then tell us your name.</p>
+  <div class="photo-box">
+    <div class="avatar-circle" id="photo-preview" aria-live="polite"><span id="avatar-emoji">🦊</span></div>
+    <div class="photo-opts">
+      <label class="file-btn" for="photo-file">📷 Add a photo</label><input type="file" id="photo-file" accept="image/*" class="vh">
+      <button class="linklike" type="button" id="remove-photo" hidden>Remove photo</button>
+      <p class="hint">Or pick an avatar:</p>
+      <div class="avatars" role="group" aria-label="Choose an avatar"><button class="av" type="button" data-av="🦊" aria-pressed="false" aria-label="Avatar 1: 🦊">🦊</button><button class="av" type="button" data-av="🐼" aria-pressed="false" aria-label="Avatar 2: 🐼">🐼</button><button class="av" type="button" data-av="🦁" aria-pressed="false" aria-label="Avatar 3: 🦁">🦁</button><button class="av" type="button" data-av="🐸" aria-pressed="false" aria-label="Avatar 4: 🐸">🐸</button><button class="av" type="button" data-av="🦄" aria-pressed="false" aria-label="Avatar 5: 🦄">🦄</button><button class="av" type="button" data-av="🚀" aria-pressed="false" aria-label="Avatar 6: 🚀">🚀</button><button class="av" type="button" data-av="🎨" aria-pressed="false" aria-label="Avatar 7: 🎨">🎨</button><button class="av" type="button" data-av="⚽" aria-pressed="false" aria-label="Avatar 8: ⚽">⚽</button></div>
+    </div>
+  </div>
+  <p class="privacy">🔒 Ask a parent before adding your photo. Nothing is uploaded to the internet.</p>
+  <div class="row2" style="margin-top:18px">
+    <div class="f"><label for="name">My name</label><input id="name" name="name" autocomplete="given-name" maxlength="60" placeholder="First name or nickname"></div>
+    <div class="f"><label for="grade">My grade</label><select id="grade" name="grade"><option value="">Choose…</option><option value="5">Grade 5</option><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select></div>
+  </div>
+  <div class="row2">
+    <div class="f"><label for="school">My school <span class="note">(optional)</span></label><input id="school" name="school" maxlength="80"></div>
+    <div class="f"><label for="city">My city</label><input id="city" name="city" maxlength="40"></div>
+  </div>
+</section>
+<!-- STEP 2 -->
+<section class="step" id="step2" data-step="2" aria-labelledby="s2h" hidden>
+  <h2 id="s2h">Step 2 · About me</h2><p class="sub">Pick what you like. You can change it any time.</p>
+  <fieldset class="f"><legend>My interests</legend><div class="chips "><label class="ch"><input type="checkbox" name="interests" value="Building"><span>Building</span></label><label class="ch"><input type="checkbox" name="interests" value="Drawing"><span>Drawing</span></label><label class="ch"><input type="checkbox" name="interests" value="Reading"><span>Reading</span></label><label class="ch"><input type="checkbox" name="interests" value="Coding"><span>Coding</span></label><label class="ch"><input type="checkbox" name="interests" value="Robotics"><span>Robotics</span></label><label class="ch"><input type="checkbox" name="interests" value="Music"><span>Music</span></label><label class="ch"><input type="checkbox" name="interests" value="Sports"><span>Sports</span></label><label class="ch"><input type="checkbox" name="interests" value="Science"><span>Science</span></label><label class="ch"><input type="checkbox" name="interests" value="Storytelling"><span>Storytelling</span></label><label class="ch"><input type="checkbox" name="interests" value="Games"><span>Games</span></label><label class="ch"><input type="checkbox" name="interests" value="Nature"><span>Nature</span></label><label class="ch"><input type="checkbox" name="interests" value="Space"><span>Space</span></label></div>
+    <div class="add-row"><label for="int-add" class="vh" style="position:absolute;width:1px;height:1px;overflow:hidden">Add your own interest</label><input id="int-add" maxlength="30" placeholder="Add your own…"><button class="btn ghost" type="button" id="int-btn" style="padding:9px 18px;font-size:.95rem">Add</button></div>
+  </fieldset>
+  <fieldset class="f"><legend>My favourite Promethia worlds</legend><div class="chips "><label class="ch"><input type="checkbox" name="domains" value="🛠️ Making & Engineering"><span>🛠️ Making & Engineering</span></label><label class="ch"><input type="checkbox" name="domains" value="🚀 Entrepreneurship & Startups"><span>🚀 Entrepreneurship & Startups</span></label><label class="ch"><input type="checkbox" name="domains" value="🤖 AI & Applied Tech"><span>🤖 AI & Applied Tech</span></label><label class="ch"><input type="checkbox" name="domains" value="🔍 Research & Portfolio Projects"><span>🔍 Research & Portfolio Projects</span></label><label class="ch"><input type="checkbox" name="domains" value="🎨 Design & Creative Media"><span>🎨 Design & Creative Media</span></label><label class="ch"><input type="checkbox" name="domains" value="🎤 Public Speaking"><span>🎤 Public Speaking</span></label><label class="ch"><input type="checkbox" name="domains" value="📖 Storytelling"><span>📖 Storytelling</span></label></div></fieldset>
+  <div class="f"><label for="goodAt">I'm good at…</label><textarea id="goodAt" rows="2" maxlength="300"></textarea></div>
+  <div class="f"><label for="betterAt">I want to get better at…</label><textarea id="betterAt" rows="2" maxlength="300"></textarea></div>
+  <div class="f"><label for="dream">My dream / what I want to build</label><textarea id="dream" rows="2" maxlength="300"></textarea></div>
+</section>
+<!-- STEP 3 -->
+<section class="step" id="step3" data-step="3" aria-labelledby="s3h" hidden>
+  <h2 id="s3h">Step 3 · My sessions</h2><p class="sub">Add a note after each session. Come back any time and keep building.</p>
+  <div class="sess-list" id="sess-list"></div>
+  <button class="btn ghost" type="button" id="add-sess" style="margin-top:16px">＋ Add a session</button>
+</section>
+<!-- STEP 4 -->
+<section class="step" id="step4" data-step="4" aria-labelledby="s4h" hidden>
+  <h2 id="s4h" class="no-print">Step 4 · Preview</h2><p class="sub no-print">This is your profile card. Download it, print it, or keep editing.</p>
+  <div id="pcard-wrap"></div>
+  <div class="card-actions">
+    <button class="btn" type="button" id="dl-img">🖼️ Download as image</button>
+    <button class="btn ghost" type="button" id="print">🖨️ Print / Save PDF</button>
+    <button class="btn ghost" type="button" id="edit">✏️ Edit</button>
+    <button class="btn ghost" type="button" id="export">💾 Export profile (.json)</button>
+    <button class="btn navy" type="button" id="send">✉️ Send to Promethia</button>
+  </div>
+  <p class="note center-note no-print">Tip: when you email Promethia, attach the downloaded card.</p>
+  <p class="note center-note no-print">Your profile is saved only on this device. Use “Export profile” to move it to another phone or computer, then “Import” it there.</p>
+</section>
+<div class="step-nav no-print">
+  <button class="btn ghost" type="button" id="prev">← Back</button>
+  <span class="save-state" id="save-state" aria-live="polite"></span>
+  <button class="btn" type="button" id="next">Next →</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+<footer><div class="wrap"><div class="fg"><div><a class="brand" href="index.html"><img src="assets/logo-mark.webp" width="38" height="38" alt="">Promethia</a><p>Learning by doing, not memorising. Hands-on cohorts inside schools for Grades 5–12 in Bangalore.</p><p><a href="mailto:founder@promethia.live">founder@promethia.live</a></p></div>
+<div><h4>Explore</h4><ul><li><a href="index.html#worlds">Five worlds</a></li><li><a href="index.html#students">Students</a></li><li><a href="index.html#parents">Parents</a></li><li><a href="index.html#schools">Schools</a></li></ul></div><div><h4>More</h4><ul><li><a href="profile.html">My Profile</a></li><li><a href="index.html#plans">Pricing</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="https://promethia.live" target="_blank" rel="noopener">Play the kids' game ↗</a></li></ul></div></div>
+<div class="fs">© 2026 Promethia · Bangalore, Karnataka, India · No tracking, no cookies.</div></div></footer>
+<dialog class="crop" id="crop" aria-labelledby="crop-h"><div class="crop-in">
+  <h2 id="crop-h" style="font-size:1.3rem">Place your photo</h2><p class="hint">Drag to move. Use the slider to zoom.</p>
+  <div class="crop-stage" id="crop-stage"><canvas id="crop-canvas" width="520" height="520" aria-hidden="true"></canvas></div>
+  <div class="crop-ctl"><span aria-hidden="true">−</span><input type="range" id="crop-zoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom"><span aria-hidden="true">＋</span></div>
+  <div class="btn-row" style="justify-content:center"><button class="btn ghost" type="button" id="crop-cancel">Cancel</button><button class="btn" type="button" id="crop-ok">Use this photo</button></div>
+</div></dialog>
+<template id="sess-tpl">
+  <div class="sess">
+    <div class="top"><b class="sess-title">Session</b><button type="button" class="del">Remove</button></div>
+    <div class="srow"><div class="f"><label>Date</label><input type="date" data-f="date"></div><div class="f"><label>What I did</label><input data-f="did" maxlength="120"></div></div>
+    <div class="f"><label>What I learned</label><textarea rows="2" data-f="learned" maxlength="400"></textarea></div>
+    <div class="f"><label>Link (video or drive, optional)</label><input type="url" data-f="link" maxlength="300" placeholder="https://…"></div>
+    <div class="f"><label>Photo (optional)</label><label class="file-btn" for="">🖼️ Add session photo</label><input type="file" class="vh sess-photo-file" accept="image/*">
+      <img class="sess-photo" alt="" hidden><button class="linklike sess-photo-del" type="button" hidden>Remove photo</button></div>
+  </div>
+</template>
+<script src="assets/site.js" defer></script>
+<script src="assets/profile.js" defer></script>
+</body></html>
